@@ -23,17 +23,17 @@
 		function growing()
 		{
 			p.innerHTML="TEXT GROWING";
-			p.setAttribute('style',"font_size:"+font_size+"px;color:red");
+			p.setAttribute('style',"font-size:"+font_size+"px;color:red");
 			font_size+=5;
-			if(font_size>=30){
+			if(font_size>=50){
 				clearInterval(grow);
 				shrink=setInterval(shrinking,1000);
 			}
 		}
-		functon shrinking()
+		function shrinking()
 		{
 			p.innerHTML="TEXT SHRINKING";
-			p.setAttribute('style',"font_size:"+font_size+"px;color:red");
+			p.setAttribute('style',"font_size:"+font_size+"px;color:blue");
 			font_size-=5;
 			if(font_size===5){
 				clearInterval(shrink);
