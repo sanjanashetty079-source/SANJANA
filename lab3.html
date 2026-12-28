@@ -1,0 +1,138 @@
+
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Registration Form Validation</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #f3f6fa;
+            margin: 40px;
+        }
+
+        h2 {
+            color: darkblue;
+            text-align: center;
+        }
+
+        form {
+            background-color: white;
+            padding: 20px;
+            width: 400px;
+            margin: auto;
+            border-radius: 10px;
+            box-shadow: 0 0 10px lightgray;
+        }
+
+        label {
+            display: block;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+
+        input {
+            width: 95%;
+            padding: 8px;
+            margin-top: 5px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        input[type="submit"] {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 10px;
+            margin-top: 15px;
+            cursor: pointer;
+        }
+
+        input[type="submit"]:hover {
+            background-color: #0056b3;
+        }
+
+        .error {
+            color: red;
+            font-size: 14px;
+        }
+    </style>
+
+    <script>
+        function validateForm() {
+
+            let name = document.getElementById("fname").value;
+            let pass = document.getElementById("password").value;
+            let email = document.getElementById("email").value;
+            let mobile = document.getElementById("mobile").value;
+
+            let valid = true;
+
+            // Clear old errors
+            document.getElementById("nameError").innerHTML = "";
+            document.getElementById("passError").innerHTML = "";
+            document.getElementById("emailError").innerHTML = "";
+            document.getElementById("mobileError").innerHTML = "";
+
+            // Name validation
+            if (!/^[A-Za-z]+$/.test(name) || name.length < 6) {
+                document.getElementById("nameError").innerHTML =
+                    "Name must contain only alphabets and be at least 6 characters long.";
+                valid = false;
+            }
+
+            // Password validation
+            if (pass.length < 6) {
+                document.getElementById("passError").innerHTML =
+                    "Password must be at least 6 characters long.";
+                valid = false;
+            }
+
+            // Email validation
+            if (!email.includes("@") || !email.includes(".")) {
+                document.getElementById("emailError").innerHTML =
+                    "Please enter a valid email.";
+                valid = false;
+            }
+
+            // Mobile validation
+            if (!/^[0-9]{10}$/.test(mobile)) {
+                document.getElementById("mobileError").innerHTML =
+                    "Mobile number must contain exactly 10 digits.";
+                valid = false;
+            }
+
+            return valid;
+        }
+    </script>
+</head>
+
+<body>
+
+    
+
+    <form onsubmit="return validateForm()">
+
+        <label>First Name:</label>
+        <input type="text" id="fname" placeholder="Enter your name">
+        <div id="nameError" class="error"></div>
+
+        <label>Password:</label>
+        <input type="password" id="password" placeholder="Enter your password">
+        <div id="passError" class="error"></div>
+
+        <label>E-Mail ID:</label>
+        <input type="email" id="email" placeholder="Enter your email">
+        <div id="emailError" class="error"></div>
+
+        <label>Mobile Number:</label>
+        <input type="text" id="mobile" placeholder="Enter 10-digit number">
+        <div id="mobileError" class="error"></div>
+
+        <input type="submit" value="Register">
+
+    </form>
+
+</body>
+</html>
