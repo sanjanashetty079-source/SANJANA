@@ -1,0 +1,55 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Program 2</title>
+
+    <style>
+        p {
+            position: absolute;
+            top: 80%;
+            left: 30%;
+            transform: translate(-50%, -50%);
+        }
+    </style>
+</head>
+
+<body>
+    <p id="demo"></p>
+
+    <script>
+        var font_size = 5;
+        var p = document.getElementById("demo");
+
+        var grow = setInterval(growing, 10);
+
+        function growing()
+        {
+            p.innerHTML = "TEXT GROWING";
+            p.setAttribute('style', "font-size:" + font_size + "px; color:red");
+
+            font_size += 5;
+
+            if (font_size >= 50) {
+                clearInterval(grow);
+                shrink = setInterval(shrinking, 10);
+            }
+        }
+
+        function shrinking()
+        {
+            p.innerHTML = "TEXT SHRINKING";
+            p.setAttribute('style', "font-size:" + font_size + "px; color:blue");
+
+            font_size -= 5;
+
+            if (font_size === 5) {
+                clearInterval(shrink);
+                grow = setInterval(growing, 10);
+            }
+        }
+    </script>
+</body>
+</html>
