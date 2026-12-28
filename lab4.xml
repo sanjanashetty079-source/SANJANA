@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet type="text/css" href="4styles.css"?>
+<STUDENTDATA>
+	<STUDENT>
+		<NAME>SANJANA</NAME>
+		<USN>1BY24CS253</USN>
+		<COLLEGE> BMSIT</COLLEGE>
+		<SEMESTER>5TH SEM</SEMESTER>
+		<EMAIL>sanjanashetty079@bmsit.in</EMAIL>
+	</STUDENT>
+	<STUDENT>
+		<NAME>JAYAKUMAR SHETTY</NAME>
+		<USN>1BY24CS789</USN>
+		<COLLEGE>BMSIT</COLLEGE>
+		<SEMESTER>5TH SEM</SEMESTER>
+		<EMAIL>sanjanashetty079@bmsit.in</EMAIL>
+	</STUDENT>
+</STUDENTDATA>
