@@ -1,40 +1,76 @@
+
+<!DOCTYPE html>
 <html>
+<head>
+    <title>Simple Calculator</title>
+
+    <style>
+        table, td, th {
+            border: 1px solid black;
+            width: 33%;
+            text-align: center;
+            background-color: darkgray;
+        }
+
+        table {
+            margin: auto;
+        }
+
+        input, p {
+            text-align: right;
+        }
+    </style>
+</head>
+
 <body>
+
+<form method="post">
+    <table>
+        <caption><h2>SIMPLE CALCULATOR</h2></caption>
+
+        <tr>
+            <td>Value 1:</td>
+            <td><input type="text" name="num1"></td>
+            <td rowspan="2">
+                <input type="submit" name="submit" value="calculate">
+            </td>
+        </tr>
+
+        <tr>
+            <td>Value 2:</td>
+            <td><input type="text" name="num2"></td>
+        </tr>
+    </table>
+</form>
+
 <?php
-$states = "Mississippi Alabama Texas Massachusetts Kansas";
+if (isset($_POST['submit'])) {
 
-$b = explode(' ', $states);
+    $a = $_POST['num1'];
+    $b = $_POST['num2'];
 
-echo "<br>ORIGINAL ARRAY:<br>";
+    if (is_numeric($a) && is_numeric($b)) {
 
-foreach ($b as $i => $value)
-{
-    echo "states[$i] = $value<br>";
-}
+        echo "<table>";
 
-foreach ($b as $c)
-{
-    $n = strlen($c);
+        echo "<tr><td colspan='2'>Addition</td><td>" . ($a + $b) . "</td></tr>";
 
-    if($c[$n-1]=='s' && $c[$n-2]=='a' && $c[$n-3]=='x')
-        $d[0] = $c;
+        echo "<tr><td colspan='2'>Subtraction</td><td>" . ($a - $b) . "</td></tr>";
 
-    if($c[0]=='K' && $c[$n-1]=='s')
-        $d[1] = $c;
+        echo "<tr><td colspan='2'>Multiplication</td><td>" . ($a * $b) . "</td></tr>";
 
-    if($c[0]=='M' && $c[$n-1]=='s')
-        $d[2] = $c;
+        if ($b != 0) {
+            echo "<tr><td colspan='2'>Division</td><td>" . ($a / $b) . "</td></tr>";
+        }
 
-    if($c[$n-1]=='a')
-        $d[3] = $c;
-}
+        echo "</table>";
 
-echo "<br>RESULTANT ARRAY:<br>";
-
-for($i=0; $i<count($d); $i++)
-{
-    echo "statesList[$i] = $d[$i]<br>";
+    } else {
+        echo "<script>alert('ENTER VALID NUMBERS');</script>";
+    }
 }
 ?>
+
 </body>
 </html>
+
